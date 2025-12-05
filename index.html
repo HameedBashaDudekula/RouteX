@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteX - Bus Finder</title>
+
+  <!-- Modern Brand Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Save city to localStorage -->
+  <script>
+    function setCity(city) {
+      console.log("City selected:", city);
+      localStorage.setItem("selectedCity", city);
+    }
+  </script>
+
+</head>
+
+<body>
+
+  <!-- LANDING PAGE -->
+  <section class="landing fade-in">
+    <img src="images/routex_logo.png" class="main-logo" alt="RouteX Logo">
+    <h2 class="title">Find Your Bus Easily</h2>
+    <p class="subtitle">Live routes, nearest stops, best travel options</p>
+
+    <!-- When clicking Start, city must be saved before redirect -->
+    <button class="start-btn" onclick="setCity('Hyderabad'); location.href='search_with_stops.html';">
+      Start Searching
+    </button>
+  </section>
+
+
+  <!-- SEARCH SECTION (Hidden on first load) -->
+  <section class="search-section" id="searchSection" style="display: none;">
+    <h2>Search Your Route</h2>
+
+    <label>Select City</label>
+    <select onchange="setCity(this.value)">
+      <option value="">Choose city</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Bangalore">Bangalore</option>
+    </select>
+
+    <label>From Stop</label>
+    <input type="text" placeholder="Enter starting stop">
+
+    <label>To Stop</label>
+    <input type="text" placeholder="Enter destination stop">
+
+    <button class="search-btn">Find Buses</button>
+  </section>
+
+  <script>
+    function showSearch() {
+      document.querySelector(".landing").style.display = "none";
+      document.getElementById("searchSection").style.display = "block";
+    }
+  </script>
+
+</body>
+
+</html>

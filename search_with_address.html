@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteX - Search With Address</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Maps JavaScript API (browser key) -->
+    <!-- ⬇⬇⬇ REPLACE YOUR_BROWSER_KEY_HERE with your Maps Platform API Key ⬇⬇⬇ -->
+    
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <img src="images/routex_logo.png" class="nav-logo">
+        <div class="nav-right">
+            <a href="search.html">Home</a>
+            <a href="search_with_stops.html">Search With Stops</a>
+            <a class="active" href="search_with_address.html">Search With Address</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="main-section">
+        <h2 class="page-title">Search Buses by Address</h2>
+
+        <p class="page-subtitle">
+            Selected City: <strong id="cityName">Hyderabad</strong>
+        </p>
+
+        <div class="search-card">
+
+            <label>From Address</label>
+            <input id="fromAddress" placeholder="Enter starting address">
+
+            <label>To Address</label>
+            <input id="toAddress" placeholder="Enter destination address">
+
+            <button class="search-btn" onclick="searchAddressRoute()">
+                Find Buses
+            </button>
+        </div>
+
+        <div id="results"></div>
+    </section>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzpaiSnPHjhpQSic68znQbL6ZR6z1Rkas&libraries=places"></script>
+    <!-- Single JS file used by both pages -->
+    <script src="app.js"></script>
+
+</body>
+</html>

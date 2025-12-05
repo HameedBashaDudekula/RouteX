@@ -1,0 +1,570 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+/* LANDING PAGE */
+.landing {
+  margin-top: 100px;
+  text-align: center;
+  padding: 60px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.brand {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.main-logo {
+    width: 260px;        /* Adjust size */
+    height: auto;
+    display: block;
+    margin: 0 auto 25px auto;
+    animation: fadeIn 1s ease;
+}
+
+
+
+.title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+/* BLUE BUTTON */
+.start-btn {
+  background: #0059ff;
+  color: white;
+  border: none;
+  padding: 15px 26px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.start-btn:hover {
+  background: #0046cc;
+}
+
+/* SEARCH SECTION */
+.search-section {
+  display: none;
+  padding: 30px 20px;
+  max-width: 450px;
+  margin: 40px auto;
+}
+
+.search-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.search-section label {
+  font-weight: 600;
+  margin-top: 10px;
+  display: block;
+}
+
+.search-section input, .search-section select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.search-btn {
+  width: 100%;
+  background: #0059ff;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #0046cc;
+}
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    z-index: 1000;
+}
+
+.nav-logo {
+    width: 140px;
+    height: auto;
+}
+
+.nav-right a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #0059ff;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.nav-right a:hover {
+    color: #003bb5;
+}
+.city-full-page {
+    margin-top: 120px;
+    text-align: center;
+    padding: 30px;
+}
+
+.city-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.city-select-box select {
+    width: 90%;
+    max-width: 400px;
+    padding: 18px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    border: 2px solid #0059ff;
+}
+/* Hide Section */
+.hidden {
+    display: none;
+}
+
+/* Full Page City Select */
+.city-full-page {
+    margin-top: 150px;
+    text-align: center;
+}
+
+.city-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* City Dropdown */
+.city-select-box select {
+    width: 90%;
+    max-width: 380px;
+    padding: 16px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: 2px solid #000;
+    background: #fff;
+}
+
+/* Search Options Section */
+#searchOptions {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Tabs */
+.search-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: #e4e4e4;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: #0059ff;
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    width: 90%;
+    max-width: 450px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.tab-content label {
+    font-weight: 600;
+    margin: 10px 0 5px;
+    display: block;
+}
+
+.tab-content input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* Blue Button */
+.search-btn {
+    width: 100%;
+    background: #0059ff;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #003fbd;
+}
+
+/* Banner Section */
+.banner-box {
+    width: 95%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 2px dashed #777;
+    border-radius: 10px;
+    text-align: center;
+    color: #666;
+}
+
+/* Logo */
+.main-logo {
+    width: 150px;
+    margin-bottom: 20px;
+}
+
+/* Navbar Fix */
+.navbar {
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.nav-logo {
+    width: 140px;
+}
+
+.nav-right a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #0059ff;
+    font-weight: 600;
+}
+
+.nav-right a:hover {
+    color: #003fbd;
+}
+/* MAIN PAGE SPACING */
+.main-section {
+    margin-top: 150px;        /* prevents content from hiding under navbar */
+    width: 100%;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    padding: 20px;
+}
+
+/* PAGE TITLE */
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* LABELS */
+.tab-content label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+/* INPUT FIELDS */
+.tab-content input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+.search-btn {
+    width: 100%;
+    background: #0059ff;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #0041c7;
+}
+
+/* RESULT CARD */
+.result-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+/* FIX NAVBAR OVERLAP */
+.navbar {
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: white;
+    z-index: 999;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+/* -------- COMMON LAYOUT FOR INNER PAGES -------- */
+
+body {
+    background: #ffffff;
+    color: #111827;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* main content section (under navbar) */
+.main-section {
+    margin-top: 130px;            /* space under navbar */
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 16px 40px;
+}
+
+/* page title */
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+/* small subtitle (optional) */
+.page-subtitle {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+/* card that wraps the inputs */
+.search-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    padding: 18px 16px 20px;
+}
+
+/* labels & inputs */
+.search-card label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+}
+
+.search-card .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.search-card .input-icon {
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+}
+
+.search-card input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+}
+
+/* main blue button */
+.search-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    background: #0059ff;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.search-btn:hover {
+    background: #0043c5;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
+
+/* result card */
+.result-card {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 0.95rem;
+}
+
+.result-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+/* navbar (keep if not already styled) */
+.navbar {
+    width: 100%;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    z-index: 100;
+}
+
+.nav-logo {
+    height: 52px;
+    width: auto;
+}
+
+.nav-right a {
+    margin-left: 22px;
+    text-decoration: none;
+    color: #0059ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.nav-right a:hover {
+    color: #0036a3;
+}
+
+/* mobile */
+@media (max-width: 600px) {
+    .nav-right a {
+        margin-left: 12px;
+        font-size: 0.8rem;
+    }
+
+    .main-section {
+        margin-top: 120px;
+        padding: 0 12px 32px;
+    }
+}
+/* Landing page big logo */
+.landing-logo, .main-logo {
+    width: 400px;        /* Increase logo size */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 20px;
+}
+/* Global font */
+.paste-btn {
+    background: #e5e7eb;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-left: 5px;
+    cursor: pointer;
+    color: #374151;
+}
+
+.paste-btn:hover {
+    background: #d1d5db;
+}
+.paste-btn {
+    background: #e5e7eb;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-left: 5px;
+    cursor: pointer;
+    color: #374151;
+}
+
+.paste-btn:hover {
+    background: #d1d5db;
+}

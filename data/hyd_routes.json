@@ -1,0 +1,52 @@
+[
+  {
+    "routeNumber": "218",
+    "description": "Secunderabad → Miyapur",
+    "stops": [
+      "Secunderabad",
+      "Paradise",
+      "Begumpet",
+      "Ameerpet",
+      "SR Nagar",
+      "Erragadda",
+      "Bharat Nagar",
+      "Kukatpally",
+      "JNTU",
+      "KPHB Colony",
+      "Miyapur"
+    ]
+  },
+  {
+    "routeNumber": "113",
+    "description": "Uppal → Mehdipatnam",
+    "stops": [
+      "Uppal",
+      "Ramanthapur",
+      "Tarnaka",
+      "Mettuguda",
+      "Secunderabad",
+      "Paradise",
+      "Begumpet",
+      "Panjagutta",
+      "Mehdipatnam"
+    ]
+  },
+  {
+    "routeNumber": "65",
+    "description": "Charminar → Secunderabad",
+    "stops": [
+      "Charminar",
+      "Madina",
+      "Afzalgunj",
+      "Koti",
+      "Abids",
+      "Lakdikapul",
+      "Khairatabad",
+      "Panjagutta",
+      "Ameerpet",
+      "Begumpet",
+      "Paradise",
+      "Secunderabad"
+    ]
+  }
+]

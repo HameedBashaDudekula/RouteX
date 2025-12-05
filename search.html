@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteX - Select City</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+
+    <script>
+        firebase.auth().onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = "login.html";  // Redirect if not logged in
+            }
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <img src="images/routex_logo.png" class="nav-logo" alt="RouteX Logo">
+
+        <div class="nav-right">
+            <a href="search.html">Home</a>
+            <a href="search_with_stops.html">Search With Stops</a>
+            <a href="search_with_address.html">Search With Address</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    localStorage.setItem("selectedCity", city);
+
+    <!-- SELECT CITY PAGE ONLY -->
+    <section class="city-full-page fade-in">
+
+        <img src="images/routex_logo.png" class="main-logo" alt="RouteX Logo">
+
+        <h2 class="city-title">Select Your City</h2>
+
+        <div class="city-select-box">
+            <select id="citySelect" onchange="saveCity()">
+                <option value="">-- Choose City --</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Bangalore">Bangalore</option>
+            </select>
+        </div>
+
+    </section>
+
+
+    <script>
+        // Save selected city so other pages can use it
+        function saveCity() {
+            const city = document.getElementById("citySelect").value;
+
+            if (!city) return;
+
+            localStorage.setItem("selectedCity", city);
+        }
+    </script>
+
+</body>
+
+</html>

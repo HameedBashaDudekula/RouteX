@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteX - Search With Stops</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <img src="images/routex_logo.png" class="nav-logo">
+        <div class="nav-right">
+            <a href="search.html">Home</a>
+            <a href="search_with_stops.html">Search With Stops</a>
+            <a href="search_with_address.html">Search With Address</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+
+    <!-- MAIN SECTION -->
+    <section class="main-section">
+
+        <h2 class="page-title">Search Buses by Stops</h2>
+
+        <p class="page-subtitle">
+            Selected City: <strong id="cityName"></strong>
+        </p>
+
+        <div class="search-card">
+
+            <!-- From Stop -->
+            <label>From Stop</label>
+            <div class="input-row">
+                <div class="input-icon">
+                    <i class="fa-solid fa-location-arrow"></i>
+                </div>
+                <input list="stopList" id="fromStop" placeholder="From Bus Stop">
+            </div>
+
+            <!-- To Stop -->
+            <label>To Stop</label>
+            <div class="input-row">
+                <div class="input-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <input list="stopList" id="toStop" placeholder="To Bus Stop">
+            </div>
+
+            <datalist id="stopList"></datalist>
+
+            <button class="search-btn" onclick="searchStops()">
+                Find Buses
+            </button>
+        </div>
+
+        <div id="results"></div>
+
+    </section>
+
+
+
+    <!-- MAIN SCRIPT -->
+    <script>
+
+        let stopsData = [];
+
+        /* -------------------------------------------
+           LOAD WHEN PAGE STARTS
+           ------------------------------------------- */
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            let city = localStorage.getItem("selectedCity");
+
+            if (!city) {
+                city = "Hyderabad";
+                localStorage.setItem("selectedCity", "Hyderabad");
+            }
+
+            document.getElementById("cityName").innerText = city;
+
+            await loadStopsFromBackend(city);
+            populateStops();
+        });
+
+
+        /* -------------------------------------------
+           LOAD STOPS FROM BACKEND
+           ------------------------------------------- */
+        async function loadStopsFromBackend(city) {
+            try {
+                const res = await fetch(`http://localhost:9099/api/stops/${city}`);
+                stopsData = await res.json();
+                console.log("Loaded stops:", stopsData);
+            } catch (err) {
+                console.error("Error loading stops:", err);
+            }
+        }
+
+
+        /* -------------------------------------------
+           PUT STOPS INTO <datalist>
+           ------------------------------------------- */
+        function populateStops() {
+            const list = document.getElementById("stopList");
+            list.innerHTML = "";
+
+            stopsData.forEach(stop => {
+                const opt = document.createElement("option");
+                opt.value = stop.stopName;
+                list.appendChild(opt);
+            });
+        }
+
+
+        /* -------------------------------------------
+           SEARCH BUTTON
+           ------------------------------------------- */
+
+        async function searchStops() {
+            const from = document.getElementById("fromStop").value.trim();
+            const to = document.getElementById("toStop").value.trim();
+            const city = localStorage.getItem("selectedCity") || "Hyderabad";
+
+            if (!from || !to) {
+                alert("Please enter both stops.");
+                return;
+            }
+
+            const resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = `
+            <div class="result-card">
+                Searching routes...
+            </div>
+            `;
+
+            // 🔥 Correct backend endpoint
+            const url = `http://localhost:9099/api/routes/search/by-stops?city=${encodeURIComponent(city)}&fromStop=${encodeURIComponent(from)}&toStop=${encodeURIComponent(to)}`;
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error("Backend error");
+
+                const routes = await response.json();
+                console.log("Routes received:", routes);
+
+                if (routes.length === 0) {
+                    resultsDiv.innerHTML = `
+                <div class="result-card">
+                    <h3>No Direct Buses Found</h3>
+                    <p><strong>From:</strong> ${from}</p>
+                    <p><strong>To:</strong> ${to}</p>
+                </div>
+            `;
+                    return;
+                }
+
+                const route = routes[0]; // first route match
+                const pathHtml = route.path.map(stop => `<li>${stop}</li>`).join("");
+
+                resultsDiv.innerHTML = `
+            <div class="result-card">
+                <h3>Route Found: <strong>${route.routeNumber}</strong></h3>
+                <p><strong>From:</strong> ${route.fromStop}</p>
+                <p><strong>To:</strong> ${route.toStop}</p>
+
+                <p><strong>Stops Between:</strong></p>
+                <ul>${pathHtml}</ul>
+            </div>
+            `;
+
+            } catch (err) {
+                console.error(err);
+                resultsDiv.innerHTML = `
+            <div class="result-card">
+                Error connecting to backend.
+            </div>
+        `;
+            }
+        }
+
+    </script>
+</body>
+</html>

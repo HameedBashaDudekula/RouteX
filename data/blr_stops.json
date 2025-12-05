@@ -1,0 +1,12 @@
+[
+  { "name": "Majestic", "lat": 12.9784, "lon": 77.5720 },
+  { "name": "BTM Layout", "lat": 12.9166, "lon": 77.6101 },
+  { "name": "Silk Board", "lat": 12.9177, "lon": 77.6232 },
+  { "name": "KR Puram", "lat": 13.0097, "lon": 77.6956 },
+  { "name": "Whitefield", "lat": 12.9692, "lon": 77.7499 },
+  { "name": "Hebbal", "lat": 13.0358, "lon": 77.5970 },
+  { "name": "Yeshwanthpur", "lat": 13.0183, "lon": 77.5560 },
+  { "name": "Banashankari", "lat": 12.9180, "lon": 77.5739 },
+  { "name": "Electronic City", "lat": 12.8440, "lon": 77.6630 },
+  { "name": "Indiranagar", "lat": 12.9716, "lon": 77.6400 }
+]
